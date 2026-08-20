@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADS Jobs | Job Portal & Placement Preparation Platform</title>
+  <meta name="description" content="ADS Jobs - All-in-one job portal and interview preparation platform featuring aptitude, DSA topic-wise sheets, company exam patterns, core CS notes, and practice quizzes.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="brand-logo" onclick="location.reload()">
+        <div class="brand-icon">🎯</div>
+        <div class="brand-text">ADS <span>Jobs</span></div>
+      </div>
+      <ul class="nav-links">
+        <li class="nav-item active" data-tab="jobs">💼 Job Explorer</li>
+        <li class="nav-item" data-tab="prep">📚 Preparation Hub</li>
+        <li class="nav-item" data-tab="companies">🏢 Company Patterns</li>
+        <li class="nav-item" data-tab="dsa">⚡ Topic DSA Sheet</li>
+        <li class="nav-item" data-tab="dashboard">👤 My Dashboard</li>
+      </ul>
+      <div style="display:flex; align-items:center;">
+        <button class="btn btn-secondary" id="theme-toggle-btn" style="margin-right:10px;">🌙 Dark</button>
+        <button class="btn btn-primary" id="btn-post-job-open">+ Post a Job</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- MODULE 1: JOB EXPLORER -->
+    <section id="tab-jobs" class="tab-content active">
+      <div class="hero-banner">
+        <h1 class="hero-title">Land Your Dream Role with ADS Jobs</h1>
+        <p class="hero-subtitle">Explore 500+ curated tech positions, remote roles, and top recruiter vacancies with instant application tracking.</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="glass-card filter-bar">
+        <div class="form-group">
+          <label class="form-label">Search Job / Skill / Company</label>
+          <input type="text" id="job-search-input" class="form-input" placeholder="e.g. React, SDE-1, Google, Python...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Work Location Mode</label>
+          <select id="job-mode-select" class="form-select">
+            <option value="All">All Modes</option>
+            <option value="Remote">Remote Only</option>
+            <option value="Hybrid">Hybrid</option>
+            <option value="Onsite">Onsite / Office</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Job List Grid -->
+      <div id="jobs-grid" class="jobs-grid">
+        <!-- Rendered via app.js -->
+      </div>
+    </section>
+
+
+    <!-- MODULE 2: ALL-IN-ONE PREPARATION HUB -->
+    <section id="tab-prep" class="tab-content">
+      <div class="hero-banner">
+        <h1 class="hero-title">ADS Jobs Preparation Hub</h1>
+        <p class="hero-subtitle">Comprehensive notes, formulas, and interactive quizzes across Aptitude, DSA, OS, DBMS, Networks, OOPs, and HR rounds.</p>
+      </div>
+
+      <!-- Sub Navigation -->
+      <div class="sub-nav" id="prep-sub-nav">
+        <div class="sub-nav-item active" data-subtab="aptitude">🧮 Aptitude Notes</div>
+        <div class="sub-nav-item" data-subtab="dsa">⚡ DSA Core Notes</div>
+        <div class="sub-nav-item" data-subtab="technical">💻 Technical (OS/DBMS/CN/OOPs)</div>
+        <div class="sub-nav-item" data-subtab="hr">🗣️ HR & Behavioral</div>
+        <div class="sub-nav-item" data-subtab="practice">🎯 Interactive Practice Quizzes</div>
+      </div>
+
+      <!-- Sub Tab Content Views -->
+      <div id="prep-sub-aptitude" class="prep-sub-content">
+        <div id="notes-list-aptitude"></div>
+      </div>
+
+      <div id="prep-sub-dsa" class="prep-sub-content" style="display:none;">
+        <div id="notes-list-dsa"></div>
+      </div>
+
+      <div id="prep-sub-technical" class="prep-sub-content" style="display:none;">
+        <div id="notes-list-technical"></div>
+      </div>
+
+      <div id="prep-sub-hr" class="prep-sub-content" style="display:none;">
+        <div id="notes-list-hr"></div>
+      </div>
+
+      <div id="prep-sub-practice" class="prep-sub-content" style="display:none;">
+        <div id="practice-quiz-container"></div>
+      </div>
+    </section>
+
+
+    <!-- MODULE 3: COMPANY HIRING PROCESS -->
+    <section id="tab-companies" class="tab-content">
+      <div class="hero-banner">
+        <h1 class="hero-title">Company Hiring Patterns & Syllabi</h1>
+        <p class="hero-subtitle">Crack recruitment drives for top tech giants and mass recruiters. Detailed exam patterns, selection rounds, and eligibility criteria.</p>
+      </div>
+
+      <div id="companies-grid" class="jobs-grid">
+        <!-- Rendered via app.js -->
+      </div>
+    </section>
+
+
+    <!-- MODULE 4: TOPIC-WISE DSA PREP SHEET -->
+    <section id="tab-dsa" class="tab-content">
+      <div class="hero-banner">
+        <h1 class="hero-title">Dedicated Topic-Wise DSA Sheet</h1>
+        <p class="hero-subtitle">Master Data Structures & Algorithms topic by topic. Filter by difficulty, track your progress, and view optimal solutions in C++, Java, Python & JavaScript.</p>
+      </div>
+
+      <!-- Overall Progress Card -->
+      <div class="glass-card" style="padding:20px; margin-bottom:24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+        <div>
+          <h3 style="color:var(--text-main); font-size:1.1rem;">Overall DSA Progress</h3>
+          <p id="dsa-progress-text" style="color:var(--text-muted); font-size:0.9rem;">0 / 0 Solved (0%)</p>
+        </div>
+        <div style="width:250px; background:rgba(255,255,255,0.08); height:12px; border-radius:var(--radius-full); overflow:hidden;">
+          <div id="dsa-progress-bar-fill" style="width:0%; height:100%; background:var(--gradient-brand); transition:width 0.3s ease;"></div>
+        </div>
+      </div>
+
+      <!-- DSA Filters -->
+      <div class="glass-card filter-bar">
+        <div class="form-group">
+          <label class="form-label">Search Problem Title / Tag</label>
+          <input type="text" id="dsa-search-input" class="form-input" placeholder="e.g. Two Sum, Dynamic Programming...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Difficulty Filter</label>
+          <select id="dsa-diff-select" class="form-select">
+            <option value="All">All Difficulties</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Problem List -->
+      <div class="glass-card" style="padding:20px;" id="dsa-list-container">
+        <!-- Rendered via app.js -->
+      </div>
+    </section>
+
+
+    <!-- MODULE 5: MY DASHBOARD -->
+    <section id="tab-dashboard" class="tab-content">
+      <div class="hero-banner">
+        <h1 class="hero-title">ADS Jobs Candidate Dashboard</h1>
+        <p class="hero-subtitle">Track your ongoing job applications, saved bookmarks, and preparation metrics in one unified view.</p>
+      </div>
+
+      <div id="dashboard-container">
+        <!-- Rendered via app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODALS -->
+  
+  <!-- Job Detail Modal -->
+  <div id="job-detail-modal" class="modal-overlay">
+    <div class="glass-card modal-card">
+      <button class="modal-close modal-close-btn">&times;</button>
+      <div id="job-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Post Job Modal -->
+  <div id="post-job-modal" class="modal-overlay">
+    <div class="glass-card modal-card">
+      <button class="modal-close" onclick="document.getElementById('post-job-modal').classList.remove('active')">&times;</button>
+      <h2 style="font-size:1.5rem; color:var(--text-main); margin-bottom:16px;">Post a New Job Vacancy on ADS Jobs</h2>
+      <form id="post-job-form">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Job Title</label>
+          <input type="text" id="pj-title" class="form-input" placeholder="e.g. Senior Frontend Engineer" required>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Company Name</label>
+          <input type="text" id="pj-company" class="form-input" placeholder="e.g. Acme Corp" required>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Location (Include 'Remote' if remote)</label>
+          <input type="text" id="pj-location" class="form-input" placeholder="e.g. Remote (India)" required>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Job Type</label>
+          <select id="pj-type" class="form-select">
+            <option value="Full-Time">Full-Time</option>
+            <option value="Contract">Contract</option>
+            <option value="Internship">Internship</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Salary Range</label>
+          <input type="text" id="pj-salary" class="form-input" placeholder="e.g. ₹15 - ₹22 LPA" required>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Tech Stack Tags (Comma separated)</label>
+          <input type="text" id="pj-tags" class="form-input" placeholder="e.g. React, Node.js, AWS" required>
+        </div>
+        <div class="form-group" style="margin-bottom:20px;">
+          <label class="form-label">Job Description</label>
+          <textarea id="pj-desc" class="form-input" rows="4" placeholder="Describe the role responsibilities..." required></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:12px;">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('post-job-modal').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Post Vacancy Now</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Company Detail Modal -->
+  <div id="company-detail-modal" class="modal-overlay">
+    <div class="glass-card modal-card">
+      <button class="modal-close modal-close-btn">&times;</button>
+      <div id="company-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- DSA Problem Detail Modal -->
+  <div id="dsa-problem-modal" class="modal-overlay">
+    <div class="glass-card modal-card" style="max-width:850px;">
+      <button class="modal-close modal-close-btn">&times;</button>
+      <div id="dsa-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Data Scripts -->
+  <script src="js/data/jobsData.js"></script>
+  <script src="js/data/prepData.js"></script>
+  <script src="js/data/companiesData.js"></script>
+  <script src="js/data/dsaSheetData.js"></script>
+  <!-- App Engine Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>
